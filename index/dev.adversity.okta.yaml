@@ -1,0 +1,37 @@
+id: dev.adversity.okta
+name: Okta
+publisher: adversity.dev
+description: Workforce users with their MFA factors and admin roles, and groups with members, from Okta.
+repository: https://github.com/adversitydotdev/fathom-okta
+signing_identity: https://github.com/adversitydotdev/fathom-okta/.github/workflows/release.yml
+versions:
+- version: 0.1.5
+  url: https://github.com/adversitydotdev/fathom-okta/releases/download/v0.1.5/dev.adversity.okta-0.1.5.tar.gz
+  digest: d0b3655827b32718496f69f65a50376f4fc0a4d9da46bd138e00b8d405bf5096
+  library: '>=0.3.0'
+  published: '2026-12-19'
+- version: 0.1.4
+  url: https://github.com/adversitydotdev/fathom-okta/releases/download/v0.1.4/dev.adversity.okta-0.1.4.tar.gz
+  digest: d6d6a16eed701c58d2dc6bcabeb51c81ca1220515a7afbe295c79424802e8a95
+  library: <0.3.0
+  published: '2026-11-22'
+- version: 0.1.3
+  url: https://github.com/adversitydotdev/fathom-okta/releases/download/v0.1.3/dev.adversity.okta-0.1.3.tar.gz
+  digest: 2b05bd9ff2b806280b54353cae91e744acbd3920ddbb465cad56ee28817f5ee3
+  library: <0.3.0
+  published: '2026-11-21'
+- version: 0.1.2
+  url: https://github.com/adversitydotdev/fathom-okta/releases/download/v0.1.2/dev.adversity.okta-0.1.2.tar.gz
+  digest: a14894249a94a62a85bc9721c36ef2c37bfee94352c5d622d758db2e73d90356
+  library: <0.3.0
+  published: '2026-11-21'
+- version: 0.1.1
+  url: https://github.com/adversitydotdev/fathom-okta/releases/download/v0.1.1/dev.adversity.okta-0.1.1.tar.gz
+  digest: ce3b4cc96227c2c5dcb51630573d5752015e796c1c83d598ba2ea53266b517f5
+  library: <0.3.0
+  published: '2026-11-21'
+- version: 0.1.0
+  url: https://github.com/adversitydotdev/fathom-okta/releases/download/v0.1.0/dev.adversity.okta-0.1.0.tar.gz
+  digest: 605d9d57e91b8becccce3f66e7c89620efb4c494877e84628123dcddc111a21e
+  library: <0.3.0
+  published: '2026-11-21'

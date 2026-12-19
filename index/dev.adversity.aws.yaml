@@ -1,0 +1,37 @@
+id: dev.adversity.aws
+name: AWS
+publisher: adversity.dev
+description: IAM users and their credentials (from the IAM credential report) and CloudTrail trails, through a read-only role.
+repository: https://github.com/adversitydotdev/fathom-aws
+signing_identity: https://github.com/adversitydotdev/fathom-aws/.github/workflows/release.yml
+versions:
+- version: 0.4.1
+  url: https://github.com/adversitydotdev/fathom-aws/releases/download/v0.4.1/dev.adversity.aws-0.4.1.tar.gz
+  digest: 099f579413726de97f0fb9037eff0063f1cba50f8bce0ffebf0673dffcbb2235
+  library: '>=0.3.0'
+  published: '2026-12-19'
+- version: 0.3.0
+  url: https://github.com/adversitydotdev/fathom-aws/releases/download/v0.3.0/dev.adversity.aws-0.3.0.tar.gz
+  digest: 13dd1dd94be32c7e75c762adbc0c4b42956d664d5ca5b8fc2ff1e10b83d66033
+  library: <0.3.0
+  published: '2026-11-22'
+- version: 0.2.0
+  url: https://github.com/adversitydotdev/fathom-aws/releases/download/v0.2.0/dev.adversity.aws-0.2.0.tar.gz
+  digest: fb271067388e5a6f11ac539b93115d4c63cb52692a43686173ddf60bca134946
+  library: <0.3.0
+  published: '2026-11-22'
+- version: 0.1.2
+  url: https://github.com/adversitydotdev/fathom-aws/releases/download/v0.1.2/dev.adversity.aws-0.1.2.tar.gz
+  digest: 385db444858d83121df96a2c9e4c0d43dbcf58dc307b0c6367bbbd3b987d1189
+  library: <0.3.0
+  published: '2026-11-21'
+- version: 0.1.1
+  url: https://github.com/adversitydotdev/fathom-aws/releases/download/v0.1.1/dev.adversity.aws-0.1.1.tar.gz
+  digest: 6c05510da550731db227dca4976f237a699379558f259416330657eb0cd92253
+  library: <0.3.0
+  published: '2026-11-21'
+- version: 0.1.0
+  url: https://github.com/adversitydotdev/fathom-aws/releases/download/v0.1.0/dev.adversity.aws-0.1.0.tar.gz
+  digest: eba5b77b4a1417bfb629d829c688569ae1f9dde9515636d9f170bab290ba0799
+  library: <0.3.0
+  published: '2026-11-21'

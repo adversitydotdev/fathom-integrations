@@ -1,0 +1,35 @@
+# Adds new integration releases to the index and opens a pull request for review.
+name: sync
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3  # no floating major tag
+      - name: Sync index from releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uv run --no-project --with pyyaml python scripts/sync.py
+      - name: Open a pull request when the index changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then echo "index is current"; exit 0; fi
+          branch="sync/$(date -u +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "index: new integration releases"
+          git push -f origin "$branch"
+          gh pr view "$branch" >/dev/null 2>&1 || gh pr create --fill --head "$branch"

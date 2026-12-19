@@ -1,0 +1,27 @@
+id: dev.adversity.github
+name: GitHub
+publisher: adversity.dev
+description: Repositories, effective default-branch rules, and open secret scanning alerts from a GitHub organization.
+repository: https://github.com/adversitydotdev/fathom-github
+signing_identity: https://github.com/adversitydotdev/fathom-github/.github/workflows/release.yml
+versions:
+- version: 0.1.3
+  url: https://github.com/adversitydotdev/fathom-github/releases/download/v0.1.3/dev.adversity.github-0.1.3.tar.gz
+  digest: ccba973b6b1528773f74cb76d1306bcec479977d05cb7706e8491744a9de2a91
+  library: '>=0.3.0'
+  published: '2026-12-19'
+- version: 0.1.2
+  url: https://github.com/adversitydotdev/fathom-github/releases/download/v0.1.2/dev.adversity.github-0.1.2.tar.gz
+  digest: d5542667c8f5a35c4551f1e5864c79967597d28bfb6dcbf1849b1fbc06658f8e
+  library: <0.3.0
+  published: '2026-11-21'
+- version: 0.1.1
+  url: https://github.com/adversitydotdev/fathom-github/releases/download/v0.1.1/dev.adversity.github-0.1.1.tar.gz
+  digest: 30d56bd2bf47a334e1a669afc47e18a651197ef85d8ede1e2cab9065b77c6b98
+  library: <0.3.0
+  published: '2026-11-21'
+- version: 0.1.0
+  url: https://github.com/adversitydotdev/fathom-github/releases/download/v0.1.0/dev.adversity.github-0.1.0.tar.gz
+  digest: 0f5720b3887adb9c58fff15201f9241bda9c87be2100d4642055a7e4fdddb579
+  library: <0.3.0
+  published: '2026-11-21'

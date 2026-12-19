@@ -1,0 +1,61 @@
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  index:
+    name: Index is well formed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3  # no floating major tag
+      - run: uv run --no-project --with pyyaml python scripts/check.py
+
+  # RFC 0005 section 4: listing requires that the application installs the archive and
+  # enables every template. Check the newest version of each integration.
+  fathom:
+    name: Fathom installs the newest versions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.89.0  # Fathom builds ogrl-rs from git
+      - uses: astral-sh/setup-uv@v10.3.3  # no floating major tag
+        with:
+          enable-cache: true
+          cache-dependency-glob: .fathom/uv.lock
+      - uses: actions/checkout@v7
+        with:
+          repository: adversitydotdev/fathom
+          path: .fathom
+      - name: Latest ogrl-library release
+        id: library
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "tag=$(gh release view -R adversitydotdev/ogrl-library --json tagName -q .tagName)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: adversitydotdev/ogrl-library
+          ref: ${{ steps.library.outputs.tag }}
+          path: .library
+      - name: Download, verify, and install-check each newest version
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for index in index/*.yaml; do
+            read -r url digest < <(uv run --no-project --with pyyaml python -c \
+              "import yaml,sys; v=yaml.safe_load(open(sys.argv[1]))['versions'][0]; print(v['url'], v['digest'])" "$index")
+            file="dist/$(basename "$url")"
+            curl -fsSL -o "$file" "$url"
+            echo "$digest  $file" | sha256sum -c -
+          done
+          cd .fathom
+          for file in ../dist/*.tar.gz; do
+            uv run --locked --no-dev python -m fathom.integrations.check "$file" --library ../.library/library
+          done
