@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Nightly: catch a library release or Fathom change that breaks a listed integration.
+  schedule:
+    - cron: "53 5 * * *"
 
 permissions:
   contents: read
